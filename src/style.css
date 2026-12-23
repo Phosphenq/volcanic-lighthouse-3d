@@ -1,0 +1,67 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { color-scheme: dark; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; color: #fafafa; background: #000 }
+body { margin: 0; overflow: hidden }
+main, #loading, #labels, #fallback { position: fixed; inset: 0 }
+canvas { display: block; width: 100%; height: 100%; touch-action: none }
+#loading, #fallback { display:grid; place-items:center; background:#080808; text-align:center }
+#loading { color:#bdbdbd; letter-spacing:.03em }
+#fallback { overflow:auto; padding: 18px }
+#fallback > div { max-width: 760px }
+#fallback svg { width:min(340px,75vw); color:#aaa }
+#fallback h1 { font-size:clamp(18px,3vw,26px); font-weight:550; letter-spacing:-.03em; margin:18px 0 6px }
+#fallback p { max-width:420px; margin:auto; color:#aaa; text-wrap:balance }
+#postcards { display:flex; gap:5px }
+#postcards img { width:calc(50% - 2.5px); aspect-ratio:16/9; object-fit:cover; border-radius:8px }
+#labels { pointer-events:none; font:600 clamp(14px,1.52vw,38px)/1.3 "Segoe UI",Arial,sans-serif; letter-spacing:.12em }
+#labels span { position:absolute; top:5.7%; padding:0 0 .35em; border-bottom:1px solid currentColor; text-shadow:0 1px 5px #000b }
+#intro, #after { left:3.7% }
+#before { right:3.7% }
+#labels #intro, #labels #before { color:#20282b; text-shadow:none }
+#hud, #hud .group, #hud label { display:flex; align-items:center; white-space:nowrap; gap:3px }
+#hud {
+  position:fixed; z-index:2; left:50%; transform:translateX(-50%);
+  bottom:max(22px,env(safe-area-inset-bottom)); gap:12px;
+  padding:7px; border:1px solid #ffffff36; border-radius:32px;
+  background:#080808c7; backdrop-filter:blur(20px);
+  box-shadow:inset 0 1px #ffffff12,0 6px 26px #0004; font-size:13px;
+}
+#hud label { gap:9px; color:#d5d5d5 }
+#hud button {
+  appearance:none; cursor:pointer; padding:0 14px; height:35px; border:0;
+  background:transparent; color:#dedede; border-radius:25px; font:inherit; font-weight:500;
+}
+#hud #shots button { min-width:35px; padding:0 }
+#hud button:hover { background:#ffffff19 }
+#hud button[aria-pressed=true] { background:#f3f3f3; color:#121212 }
+#hud #beam[aria-pressed=true] { background:#ffffff1a; color:white; box-shadow: inset 0 0 0 1px #ffffff36 }
+#hud :focus-visible { outline:2px solid white; outline-offset:2px }
+input { margin:0; accent-color:#fff; cursor:pointer; width:clamp(70px,12vw,176px); height:25px }
+.embed #hud { bottom:max(11px,env(safe-area-inset-bottom)); font-size:12px; padding:5px; gap:8px }
+.embed #tour { display:none }
+@media(max-width:720px) {
+  #hud, .embed #hud { font-size:12px; padding:5px; gap:5px; max-width:98vw }
+  #hud button { height:32px; padding:0 9px }
+  #hud #shots button { min-width:30px }
+  #hud label span, #tour { display:none }
+}
+@media(max-width:480px) {
+  #hud, .embed #hud { font-size:11px; gap:4px; padding:4px }
+  #hud .group { gap:0 }
+  #hud button { height:30px; padding:0 7px }
+  #hud #shots button { min-width:26px }
+  input { width:clamp(50px,calc(100vw - 297px),108px) }
+}
+@media(max-width:348px) {
+  #hud, .embed #hud { gap:2px }
+  #hud button { padding:0 5px }
+  #hud #shots button { min-width:22px }
+  input { width:45px }
+}
+@media(max-height:260px) {
+  #fallback { padding:7px }
+  #fallback > div { max-width:min(100%,165vh) }
+  #fallback h1 { margin:6px 0 3px; font-size:17px; line-height:1.2 }
+  #fallback p { font-size:12px; line-height:1.3 }
+  #fallback svg { width:min(190px,70vw) }
+}

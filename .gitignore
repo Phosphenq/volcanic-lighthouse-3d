@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-embed/
+frames/
+stills/
+.world-check/
+out/
+refs/*/*.jpg
+refs/*/*.jpeg
+refs/*/*.png
+refs/*/*.webp
+refs/REJECTED.txt

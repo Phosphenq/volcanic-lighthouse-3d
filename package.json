@@ -1,0 +1,22 @@
+{
+  "name": "volcanic-lighthouse-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "capture": "node tools/capture.mjs",
+    "build:embed": "vite build --config vite.embed.config.js",
+    "encode": "node tools/encode.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "8.4.0",
+    "vite-plugin-singlefile": "2.3.4"
+  },
+  "license": "MIT"
+}
